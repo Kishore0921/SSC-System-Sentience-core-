@@ -1,18 +1,8 @@
-# Virtual Environment
+node_modules/
+__pycache__/
 .venv/
 venv/
-ENV/
-
-# Node Modules (The biggest space eaters)
-node_modules/
-**/node_modules/
-
-# Python Cache
-__pycache__/
-*.pyc
-
-# Environment Secrets
 .env
-
-# Misc
-.DS_Store
+*.pyc
+**/.venv/
+**/__pycache__/
