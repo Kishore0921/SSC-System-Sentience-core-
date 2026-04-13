@@ -1,0 +1,10 @@
+{
+  "pythonVersion": "3.13",
+  "pythonPlatform": "Windows",
+  "pythonInterpreter": "C:/Users/Kishan Ravi/AppData/Local/Programs/Python/Python313/python.exe",
+  "extraPaths": ["."],
+  "include": ["backend", "frontend"],
+  "exclude": ["node_modules", "__pycache__"],
+  "reportMissingImports": false,
+  "reportMissingModuleSource": false
+}

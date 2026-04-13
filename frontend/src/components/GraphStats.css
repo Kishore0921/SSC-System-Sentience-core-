@@ -1,0 +1,177 @@
+/* components/GraphStats.css */
+
+.graph-stats { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.graph-stats__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.graph-stats__title {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ---- Metric grid ---- */
+.graph-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-3);
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-4);
+  position: relative;
+  overflow: hidden;
+}
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+.metric-card--primary::before  { background: var(--clr-primary); }
+.metric-card--accent::before   { background: var(--clr-accent); }
+.metric-card--danger::before   { background: var(--clr-danger); }
+.metric-card--success::before  { background: var(--clr-success); }
+.metric-card--warning::before  { background: var(--clr-warning); }
+
+.metric-card__icon {
+  font-size: 18px;
+  opacity: .6;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.metric-card__value {
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--clr-text);
+}
+.metric-card__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--clr-text-dim);
+}
+.metric-card__sub {
+  font-size: 11px;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* ---- Rankings ---- */
+.graph-stats__rankings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.top-node-table { padding: var(--space-4); }
+
+.top-node-table__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+.top-node-table__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--clr-text);
+}
+.top-node-table__sub { font-size: 11px; }
+
+.top-node-table__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+}
+.top-node-table__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 10px;
+  background: var(--clr-bg-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--clr-border);
+}
+.top-node-table__rank {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(59,130,246,.1);
+  border: 1px solid rgba(59,130,246,.25);
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--clr-primary);
+  flex-shrink: 0;
+}
+.top-node-table__module {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--clr-text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Cycle list ---- */
+.graph-stats__cycles { padding: var(--space-4); }
+.graph-stats__cycles-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+.graph-stats__cycle-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+}
+.graph-stats__cycle-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 12px;
+  background: rgba(239,68,68,.04);
+  border: 1px solid rgba(239,68,68,.15);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.graph-stats__cycle-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--clr-danger);
+  flex-shrink: 0;
+}
+.graph-stats__cycle-path {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--clr-text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.graph-stats__cycles-more {
+  margin-top: var(--space-2);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .graph-stats__rankings { grid-template-columns: 1fr; }
+  .graph-stats__grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
